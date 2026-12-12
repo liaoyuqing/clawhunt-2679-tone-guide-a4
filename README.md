@@ -81,10 +81,10 @@ cd .. && python tools/check_manual_pdf.py --screen pdf/manual-screen.pdf \
 文件: manual-print.pdf  页数: 32
 页面尺寸(mm): [216.0, 303.0]  TrimBox(mm): [3.0, 3.0, 210.0, 297.0]  BleedBox(mm): [216.0, 303.0]
 出血(左/右/上/下 mm): {left: 3.0, right: 3.0, top: 3.0, bottom: 3.0}
-颜色算子: {RGB填充: 0, RGB描边: 0, CMYK填充: 7973, CMYK描边: 198}
+颜色算子: {RGB填充: 0, RGB描边: 0, CMYK填充: 8300, CMYK描边: 192}
 字体: NotoSansSC-Regular / -Bold，全部嵌入（子集）
 书签: 38  内部链接注释: 10
-判定:CMYK 算子 8171 个,R光 0 个 -> PASS
+判定:CMYK 算子 8492 个,R光 0 个 -> PASS
 判定:出血 3mm -> PASS
 ```
 

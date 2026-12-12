@@ -258,16 +258,33 @@ def page_chapter_compare(sheet, chapter, no, prev_key=None):
         if y < BOTTOM + 40:
             break
     y -= 20.0
-    if y > 150.0:
+    if y > 180 * mm:
         sheet.text_at(MARGIN, y, "练习", 9.0, D.FONT_BOLD, "muted")
         y -= 16.0
         sheet.para(MARGIN, y, CONTENT_W,
                    "把右侧三句改写成左侧写法：保留时间、范围与下一步，每句不超过 30 字。",
                    size=9.4, leading=14.4, color="ink_soft", bottom=BOTTOM, tag="compare-practice")
         y -= 22.0
-        for _ in range(3):
-            sheet.rule(MARGIN, D.TRIM_W - MARGIN, y, 0.5, "line")
-            y -= 16.0
+        line_top = y - 8 * mm
+        room = line_top - 152 * mm
+        n = max(0, min(3, int(room // (14 * mm))))
+        if n == 0 and room > 0:
+            n = 1
+        for i in range(n):
+            sheet.rule(MARGIN, D.TRIM_W - MARGIN, line_top - i * 14 * mm, 0.5, "line")
+    # 改写的三个动作
+    tips = chapter["compare"].get("tips") or []
+    if tips:
+        pt = 150 * mm
+        sheet.text_at(MARGIN, pt, "改写的三个动作", 9.0, D.FONT_BOLD, "ink")
+        sheet.rule(MARGIN, D.TRIM_W - MARGIN, pt - 5.0, 0.6, "line")
+        ty = pt - 16 * mm
+        for i, (head, note) in enumerate(tips):
+            sheet.text_at(MARGIN, ty, "{:02d}".format(i + 1), 10.5, D.FONT_BOLD, "accent")
+            sheet.text_at(MARGIN + 16 * mm, ty, head, 10.2, D.FONT_BOLD, "ink")
+            sheet.para(MARGIN + 16 * mm, ty - 6 * mm, CONTENT_W - 16 * mm, note, size=8.6, leading=12.4,
+                       color="ink_soft", bottom=68 * mm, tag="compare-tip")
+            ty -= 24 * mm
     sheet.rect(MARGIN, 44 * mm, CONTENT_W, 18 * mm, fill="paper")
     sheet.rule(MARGIN, D.TRIM_W - MARGIN, 62 * mm, 0.6, "line")
     sheet.para(MARGIN, 55 * mm, CONTENT_W, chapter["compare"]["note"], size=9.0, leading=13.6,
