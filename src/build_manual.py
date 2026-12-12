@@ -325,9 +325,20 @@ def page_appendix_a(sheet, no, prev_key=None):
         sheet.text_at(MARGIN, y, "{:02d}".format(i + 1), 13.0, D.FONT_BOLD, "accent")
         sheet.text_at(MARGIN + 22, y, principle, 10.8, D.FONT_BOLD, "ink")
         sheet.text_at(MARGIN + 22, y - 13.0, "自检：" + check, 8.8, D.FONT_REGULAR, "muted")
-        y -= 29.0
+        y -= 36.0
     sheet.para(MARGIN, y - 2, CONTENT_W, content.APPENDIX_A["closing"], size=10.0, leading=15.0,
                color="ink_soft", bottom=BOTTOM, tag="appendix-a-close")
+    strip_top = D.TRIM_H - 202 * mm
+    sheet.text_at(MARGIN, strip_top, content.APPENDIX_A["scenes_title"], 9.6, D.FONT_BOLD, "ink")
+    sheet.rule(MARGIN, D.TRIM_W - MARGIN, strip_top - 4.0, 0.5, "line")
+    card_w = (CONTENT_W - 12 * mm) / 3
+    for i, (when, note) in enumerate(content.APPENDIX_A["scenes"]):
+        x = MARGIN + i * (card_w + 6 * mm)
+        top = strip_top - 9.0
+        sheet.rect(x, top - 26 * mm, card_w, 26 * mm, fill="tint")
+        sheet.text_at(x + 3.4 * mm, top - 8 * mm, when, 10.6, D.FONT_BOLD, "ink")
+        sheet.para(x + 3.4 * mm, top - 13 * mm, card_w - 6.8 * mm, note, size=8.2, leading=11.4,
+                   color="ink_soft", bottom=18.0, tag="appendix-a-scene")
     c = sheet.c
     key = "pg{:02d}".format(no)
     c.bookmarkPage(key)
@@ -353,8 +364,19 @@ def page_appendix_b(sheet, no, prev_key=None):
                        bottom=BOTTOM, tag="appendix-b-term")
             sheet.para(MARGIN + 56 * mm, y, CONTENT_W - 56 * mm, note, size=9.0, leading=13.0,
                        color="ink_soft", bottom=BOTTOM, tag="appendix-b-note")
-            y -= 17.0
-        y -= 10.0
+            y -= 18.0
+        y -= 12.0
+    strip_top = D.TRIM_H - 214 * mm
+    sheet.text_at(MARGIN, strip_top, content.APPENDIX_B["notes_title"], 9.6, D.FONT_BOLD, "ink")
+    sheet.rule(MARGIN, D.TRIM_W - MARGIN, strip_top - 4.0, 0.5, "line")
+    card_w = (CONTENT_W - 12 * mm) / 3
+    for i, (head, note) in enumerate(content.APPENDIX_B["notes"]):
+        x = MARGIN + i * (card_w + 6 * mm)
+        top = strip_top - 9.0
+        sheet.rect(x, top - 24 * mm, card_w, 24 * mm, fill="tint")
+        sheet.text_at(x + 3.4 * mm, top - 8 * mm, head, 9.4, D.FONT_BOLD, "ink")
+        sheet.para(x + 3.4 * mm, top - 13 * mm, card_w - 6.8 * mm, note, size=7.8, leading=10.8,
+                   color="ink_soft", bottom=18.0, tag="appendix-b-note")
     c = sheet.c
     key = "pg{:02d}".format(no)
     c.bookmarkPage(key)
