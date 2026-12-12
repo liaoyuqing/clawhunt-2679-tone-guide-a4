@@ -264,6 +264,13 @@ def build_manual(cfg):
         doc.add_paragraph("是 / 不是", style="Heading 2")
         para(doc, ch["compare"]["lead"], style="说明")
         table(doc, ["是", "不是"], [list(r) for r in ch["compare"]["rows"]], widths=[8.0, 8.0])
+        if ch["compare"].get("tips"):
+            doc.add_paragraph("改写的三个动作", style="Heading 3")
+            for i, (head, note) in enumerate(ch["compare"]["tips"]):
+                p = doc.add_paragraph(style="清单项")
+                p.add_run("{:02d}　{}".format(i + 1, head))
+                p2 = doc.add_paragraph(style="说明")
+                p2.add_run(note)
         para(doc, ch["compare"]["note"], style="说明")
         doc.add_paragraph(ch["checklist"]["title"], style="Heading 2")
         for i, item in enumerate(ch["checklist"]["items"], start=1):
