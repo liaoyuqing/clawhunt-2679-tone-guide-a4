@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/brand-demo/
+*.log
+problem.json
+REQUIREMENT.md
+REVIEW.md
+HANDOFF.md
+session-id.txt
+BLOCKER.md

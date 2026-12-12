@@ -1,0 +1,10 @@
+{
+  "mode": "rgb",
+  "brand": "会员空间平台",
+  "version": "v1.0",
+  "pages": [
+    "正面",
+    "背面"
+  ],
+  "file": "card-screen.pdf"
+}
