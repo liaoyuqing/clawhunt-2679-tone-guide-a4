@@ -167,6 +167,44 @@ def brand_runs(par, text, brand, size=None, bold=False):
         remaining = remaining[idx + len(brand):]
 
 
+def normalize_brand_runs(doc, brand):
+    """把任何仍与上下文同 run 的品牌名拆成独立的“品牌名”字符样式 run。"""
+    for par in iter_paragraphs(doc):
+        runs = list(par.runs)
+        if not any(brand in r.text and (r.style is None or r.style.name != "品牌名") for r in runs):
+            continue
+        rebuilt = []
+        for r in runs:
+            if brand not in r.text or (r.style is not None and r.style.name == "品牌名"):
+                rebuilt.append((r.text, r.style.name if r.style is not None else None))
+                continue
+            head, _, tail = r.text.partition(brand)
+            if head:
+                rebuilt.append((head, r.style.name if r.style is not None else None))
+            rebuilt.append((brand, "品牌名"))
+            if tail:
+                rebuilt.append((tail, r.style.name if r.style is not None else None))
+        for r in runs:
+            r._element.getparent().remove(r._element)
+        for text, style in rebuilt:
+            run = par.add_run(text)
+            if style:
+                try:
+                    run.style = style
+                except Exception:
+                    pass
+
+
+def iter_paragraphs(doc):
+    for par in doc.paragraphs:
+        yield par
+    for table_ in doc.tables:
+        for row in table_.rows:
+            for cell in row.cells:
+                for par in cell.paragraphs:
+                    yield par
+
+
 def para(doc, text, style="正文 中文", brand=None, align=None):
     p = doc.add_paragraph(style=style)
     if brand:
@@ -308,6 +346,7 @@ def build_manual(cfg):
     ):
         para(doc, "·　" + item, style="清单项")
 
+    normalize_brand_runs(doc, brand)
     out = os.path.join(OUT_DIR, "manual-source.docx")
     os.makedirs(OUT_DIR, exist_ok=True)
     doc.save(out)
@@ -350,6 +389,7 @@ def build_card(cfg):
         para(doc, "·　" + item, style="清单项")
     para(doc, card["back"]["foot"], style="说明")
 
+    normalize_brand_runs(doc, brand)
     out = os.path.join(OUT_DIR, "card-source.docx")
     os.makedirs(OUT_DIR, exist_ok=True)
     doc.save(out)
