@@ -525,5 +525,5 @@ if __name__ == "__main__":
     mode = sys.argv[2] if len(sys.argv) > 2 else "rgb"
     os.makedirs(out_dir, exist_ok=True)
     name = "manual-screen.pdf" if mode == "rgb" else "manual-print.pdf"
-    m = build(os.path.join(out_dir, name), mode, "build")
+    m = build(os.path.join(out_dir, name), mode, os.path.join(ROOT, "build"))
     print("built", name, "pages:", m["page_count"])
