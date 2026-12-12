@@ -57,7 +57,7 @@ def to_pdf(docx_path, out_dir):
 def main():
     os.makedirs(QA, exist_ok=True)
     print(contact_sheet(os.path.join(PDF, "manual-screen.pdf")))
-    for p in render_pdf_pages(os.path.join(PDF, "manual-screen.pdf"), "page", [4, 5, 6, 7, 8, 11, 30]):
+    for p in render_pdf_pages(os.path.join(PDF, "manual-screen.pdf"), "page", [0, 1, 2, 4, 5, 6, 7, 11, 28, 29, 30, 31]):
         print(p)
     for p in render_pdf_pages(os.path.join(PDF, "card-screen.pdf"), "card", [0, 1]):
         print(p)

@@ -137,11 +137,11 @@ python src/set_brand.py --name "新品牌名"
 
 - `preflight.png` / `preflight.txt`：印前检查原始输出
 - `qa/contact-sheet.png`：32 页联系表
-- `qa/page-05.png` … `qa/page-32.png`：章首页、正文页、对照页、清单页、附录、封底
+- `qa/page-01.png` … `qa/page-32.png`：封面、出版信息、目录、章首页、正文页、对照页、清单页、附录、封底
 - `qa/card-01.png`、`qa/card-02.png`：速查卡正反面
 - `qa/print-page-05.png`、`qa/print-page-32.png`：印刷版出血与裁切标记
 - `qa/print-card-01.png`、`qa/print-card-02.png`：速查卡印刷版
-- `qa/docx-page-01.png` 等：DOCX 经 LibreOffice 转 PDF 后的版面
+- `qa/docx-page-01.png`、`qa/docx-page-04.png` 等：DOCX 经 LibreOffice 转 PDF 后的版面
 - `qa/brand-replace-before-after.png`：品牌名替换前后对照
 
 ## 已知限制
